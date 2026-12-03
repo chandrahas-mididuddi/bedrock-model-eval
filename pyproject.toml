@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bedrock-model-eval"
+version = "0.1.0"
+description = "Compare Bedrock models on quality evals, not just throughput: same prompts, LLM-as-judge plus deterministic checks, cost and latency per task."
+requires-python = ">=3.11"
+dependencies = [
+    "boto3==1.35.90",
+    "pydantic==2.10.4",
+    "pydantic-settings==2.7.1",
+    "PyYAML==6.0.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
